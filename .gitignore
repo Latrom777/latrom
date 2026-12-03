@@ -4,3 +4,5 @@ direct_audit_data/
 __pycache__/
 .venv/
 dist/
+research_notes/
+reports/
