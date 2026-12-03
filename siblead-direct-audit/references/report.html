@@ -67,6 +67,9 @@
   .dot.ok{ background:var(--ok); } .dot.warn{ background:var(--warn); } .dot.bad{ background:var(--bad); }
   table.camps th{ text-transform:none; letter-spacing:0; font-size:7.6pt; }
   table.camps td:first-child{ width:44mm; }
+  .cell b{ display:block; font-weight:600; } .cell span{ display:block; font-size:7.4pt; color:var(--ink-3); white-space:nowrap; }
+  table.funnel-t td, table.funnel-t th{ padding-left:1.2mm; padding-right:1.2mm; }
+  .thumb{ width:22mm; height:16mm; object-fit:cover; border-radius:1mm; background:var(--tint); display:block; }
   .ids{ font-family:var(--mono); font-size:8pt; color:var(--ink-2); }
 
   /* полосы: категории и воронка */
@@ -147,13 +150,25 @@
 
   <!-- оглавление: убери пункты разделов, которых нет в отчёте -->
   <div class="toc">
-    <div><b>01</b>Оценка и деньги</div><div><b>02</b>Воронка</div><div><b>03</b>Главные проблемы</div><div><b>04</b>Минус-фразы</div>
+    <div><b>01</b>Динамика, оценка, деньги</div><div><b>02</b>Воронка</div><div><b>03</b>Главные проблемы</div><div><b>04</b>Минус-фразы</div>
     <div><b>05</b>Площадки</div><div><b>06</b>Структура и цели</div><div><b>07</b>Креативы и находки</div><div><b>08</b>Вставить в Директ и план</div>
   </div>
 </div>
 
+<!-- ДИНАМИКА ПО НЕДЕЛЯМ: первое после обложки. ROMI по когортам регистраций с учётом лага -->
+<section class="page keep">
+  <div class="kicker">Динамика</div>
+  <h2>{{ROMI по неделям — все кампании}}</h2>
+  <table>
+    <tr><th>Неделя</th><th class="r">Расход</th><th class="r">Регистраций</th><th class="r">Доходимость</th><th class="r">Оплат</th><th class="r">Выручка</th><th style="width:30mm">ROMI</th><th class="r"></th></tr>
+    <!-- --w: ROMI недели относительно лучшей недели; класс ok/warn/bad по ROMI: ≥100 / 0–100 / <0 -->
+    <tr><td>{{10.11–16.11}}</td><td class="r num">{{120 000}}</td><td class="r num">{{140}}</td><td class="r num">{{31%}}</td><td class="r num">{{4}}</td><td class="r num">{{240 000}}</td><td><div class="bar {{ok}}"><i style="--w:{{80}}%"></i></div></td><td class="r num">{{+100%}}</td></tr>
+  </table>
+  <p class="muted" style="margin-top:3mm">{{Одно-два предложения о направлении: растёт, стабильно, падает — с цифрами. Если динамики нет — так и написать.}}</p>
+</section>
+
 <!-- ОЦЕНКА ПО КАТЕГОРИЯМ -->
-<section class="page">
+<section>
   <div class="kicker">Оценка</div>
   <h2>По категориям</h2>
   <table>
@@ -165,7 +180,7 @@
 </section>
 
 <!-- ДЕНЬГИ -->
-<section>
+<section class="keep">
   <div class="kicker">Деньги</div>
   <h2>Куда ушёл бюджет</h2>
   <table>
@@ -185,15 +200,33 @@
   <h2>От клика до оплаты</h2>
   <div class="keep">
   <div class="bar-row head"><div>Шаг</div><div></div><div class="r">Сколько</div><div class="r">Из прошлого шага</div><div class="r">Цена шага</div></div>
-  <!-- строки: Клики, Регистрации, Дошли до вебинара, Заявки, Продажи. --w: доля от кликов (логарифм не нужен: просто ширина ≥3% для видимости). Класс по ориентиру: ok / warn / bad; для кликов — без класса -->
+  <!-- строки: Показы, Клики, Регистрации, Пришли на вебинар (доходимость), Заказы, Оплаты (и Полные оплаты, если это отдельный этап). --w: доля от кликов (логарифм не нужен: просто ширина ≥3% для видимости). Класс по ориентиру: ok / warn / bad; для кликов — без класса -->
   <div class="bar-row"><div class="name">{{Регистрации}}</div><div class="bar {{warn}}"><i style="--w:{{40}}%"></i></div><div class="r num">{{1 240}}</div><div class="r num">{{7,1%}}</div><div class="r num">{{966 ₽}}</div></div>
   </div>
   <p class="small" style="margin-top:3mm">Ориентиры SibLead: из 100 перешедших на сайт регистрируются от 9; из 100 зарегистрировавшихся на вебинар приходят от 30 (от 45 — хорошо); из 100 пришедших заявку оставляют 5–15; из 100 заявок оплачивают 15–30.</p>
 
-  <h3>По кампаниям</h3>
-  <table class="camps">
-    <tr><th>Кампания</th><th class="r">Потрачено</th><th class="r">Регистраций</th><th class="r">CPL, ₽</th><th class="r">Пришли из 100</th><th class="r">₽ за пришедшего</th><th class="r">Продаж</th><th class="r">CAC, ₽</th><th class="r">ROMI</th></tr>
-    <tr><td><span class="dot {{ok|warn|bad}}"></span>{{Поиск | Вебинар | Профессия}}</td><td class="r num">{{120 000}}</td><td class="r num">{{171}}</td><td class="r num">{{702}}</td><td class="r num">{{24%}}</td><td class="r num">{{2 927}}</td><td class="r num">{{3}}</td><td class="r num">{{40 000}}</td><td class="r num">{{+25%}}</td></tr>
+  <div class="keep">
+  <h3>Путь клиента по кампаниям</h3>
+  <!-- одна строка = весь путь клиента; в каждой ячейке: количество, ниже «цена этапа · % перехода с прошлого этапа» -->
+  <table class="camps funnel-t">
+    <tr><th>Кампания</th><th class="r">Показы</th><th class="r">Клики</th><th class="r">Регистрации</th><th class="r">Пришли (доходимость)</th><th class="r">Заказы</th><th class="r">Оплаты</th><th class="r">Выручка</th><th class="r">ROMI</th></tr>
+    <tr><td><span class="dot {{ok|warn|bad}}"></span>{{Поиск · Вебинар · Профессия}}</td>
+      <td class="r num cell"><b>{{84 000}}</b></td>
+      <td class="r num cell"><b>{{1 900}}</b><span>{{63 ₽ · CTR 2,3%}}</span></td>
+      <td class="r num cell"><b>{{171}}</b><span>{{702 ₽ · 9%}}</span></td>
+      <td class="r num cell"><b>{{41}}</b><span>{{2 927 ₽ · 24%}}</span></td>
+      <td class="r num cell"><b>{{7}}</b><span>{{17 143 ₽ · 17%}}</span></td>
+      <td class="r num cell"><b>{{3}}</b><span>{{40 000 ₽ · 43%}}</span></td>
+      <td class="r num">{{150 000}}</td><td class="r num">{{+25%}}</td></tr>
+  </table>
+  <p class="small" style="margin-top:2mm">Под количеством: цена этапа · процент перехода с прошлого этапа. Если полная оплата — отдельный этап от брони, добавь колонку «Полные оплаты».</p>
+  </div>
+
+  <!-- КАМПАНИИ НА ПЕРЕЗАПУСК: если нет — удалить -->
+  <h3>{{Кампании, которые стоит перезапустить}}</h3>
+  <table>
+    <tr><th>Кампания</th><th>Почему выключили</th><th>Почему вернуть</th></tr>
+    <tr><td>{{РСЯ · Вебинар · Интересы (октябрь)}}</td><td class="muted">{{не было данных о допустимой цене пришедшего}}</td><td>{{цена пришедшего 610 ₽ при допустимой 800 ₽}}</td></tr>
   </table>
   <p class="muted" style="margin-top:3mm">{{Выводы по воронке — 3–6 пунктов с цифрами, по списку из report-template.md. Укажи, по какому этапу базиса сравнивал кампании.}}</p>
 </section>
@@ -210,7 +243,7 @@
   <!-- для режима «Качели»: таблица по неделям или потокам; если не было — удалить -->
   <h3>{{По неделям}}</h3>
   <table>
-    <tr><th>Неделя</th><th class="r">Потрачено</th><th class="r">CPL, ₽</th><th class="r">Пришли из 100</th><th class="r">Продаж</th><th class="r">CAC, ₽</th><th>Что происходило</th></tr>
+    <tr><th>Неделя</th><th class="r">Потрачено</th><th class="r">CPL, ₽</th><th class="r">Доходимость</th><th class="r">Продаж</th><th class="r">CAC, ₽</th><th>Что происходило</th></tr>
     <tr><td><span class="dot {{ok|bad}}"></span>{{06.10–12.10}}</td><td class="r num">{{110 000}}</td><td class="r num">{{820}}</td><td class="r num">{{27}}</td><td class="r num">{{3}}</td><td class="r num">{{36 700}}</td><td class="muted">{{эфир 09.10; сети 32% расхода}}</td></tr>
   </table>
   <p style="margin-top:3mm">{{1–3 драйвера с цифрами и действием. Что меняли в эти даты. «Возможная причина: …» — отдельными строками.}}</p>
@@ -277,8 +310,8 @@
   </table>
   <h3>Какие объявления приводят тех, кто доходит и покупает</h3>
   <table>
-    <tr><th>Объявление</th><th class="r">Потрачено</th><th class="r">Регистраций</th><th class="r">Пришли из 100</th><th class="r">₽ за пришедшего</th><th class="r">CAC, ₽</th></tr>
-    <tr><td><span class="dot {{ok|bad}}"></span>{{лицо эксперта · «За 2 часа покажу…» · дата эфира}}</td><td class="r num">{{40 000}}</td><td class="r num">{{60}}</td><td class="r num">{{31}}</td><td class="r num">{{2 150}}</td><td class="r num">{{40 000}}</td></tr>
+    <tr><th style="width:24mm"></th><th>Объявление</th><th class="r">Потрачено</th><th class="r">Регистраций</th><th class="r">Доходимость</th><th class="r">₽ за пришедшего</th><th class="r">CAC, ₽</th></tr>
+    <tr><td><img class="thumb" src="{{путь или data:URI изображения объявления}}" alt=""></td><td><span class="dot {{ok|bad}}"></span>{{лицо эксперта · «За 2 часа покажу…» · дата эфира}}</td><td class="r num">{{40 000}}</td><td class="r num">{{60}}</td><td class="r num">{{31}}</td><td class="r num">{{2 150}}</td><td class="r num">{{40 000}}</td></tr>
   </table>
   <h3>Что работает у вас</h3>
   <p>{{2–4 закономерности с цифрами и что делать: масштабировать, выключить, протестировать.}}</p>
