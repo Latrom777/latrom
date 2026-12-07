@@ -46,6 +46,16 @@
   .grade{ display:inline-block; font-size:11pt; font-weight:700; padding:1.2mm 3mm; border-radius:1.5mm; color:#fff; }
   .grade.ok{ background:var(--ok); } .grade.warn{ background:var(--warn); } .grade.bad{ background:var(--bad); }
   .score .label{ font-size:10.5pt; color:var(--ink-2); margin-top:2mm; }
+  .scale{ margin:-4mm 0 9mm; }
+  .scale .bar5{ position:relative; display:grid; grid-template-columns:40fr 20fr 15fr 15fr 10fr; height:3mm; border-radius:1.5mm; overflow:hidden; }
+  .scale .bar5 i:nth-child(1){ background:#E9B7B3; } .scale .bar5 i:nth-child(2){ background:#F1C9C5; }
+  .scale .bar5 i:nth-child(3){ background:#F3DDB0; } .scale .bar5 i:nth-child(4){ background:#BFE3CD; } .scale .bar5 i:nth-child(5){ background:#9BD3B1; }
+  .scale .mark{ position:relative; height:0; }
+  .scale .mark b{ position:absolute; left:var(--x); top:-5.2mm; width:1mm; height:5.2mm; margin-left:-.5mm; background:var(--ink); border-radius:.5mm; }
+  .scale .ticks{ display:grid; grid-template-columns:40fr 20fr 15fr 15fr 10fr; font-size:7.6pt; color:var(--ink-3); margin-top:1.4mm; }
+  .scale .ticks span{ border-left:1px solid var(--line); padding-left:1.2mm; }
+  .scale .meaning{ margin-top:3mm; font-size:10.5pt; color:var(--ink-2); max-width:160mm; }
+  .scale .meaning b{ color:var(--ink); }
   .kpis{ display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); }
   .kpi{ padding:4mm 4mm 0 0; }
   .kpi + .kpi{ padding-left:4mm; border-left:1px solid var(--line); }
@@ -138,6 +148,14 @@
       <span class="grade {{ok|warn|bad}}">{{A–F}}</span>
       <div class="label">{{Отлично / Хорошо / Требует внимания / Плохо / Критично}}</div>
     </div>
+  </div>
+
+  <!-- шкала: --x = балл в процентах (54 → 54%); meaning — одна строка по грейду, см. data-handling.md → «Оценка 0–100», п. 6 -->
+  <div class="scale">
+    <div class="bar5"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mark"><b style="--x:{{N}}%"></b></div>
+    <div class="ticks"><span>0–39 критично</span><span>40–59 плохо</span><span>60–74 внимание</span><span>75–89 хорошо</span><span>90+ отлично</span></div>
+    <p class="meaning">{{<b>N из 100 — плохо:</b> значительная часть бюджета работает вхолостую. Хорошо — от 75; чем выше балл, тем лучше.}}</p>
   </div>
 
   <div class="kpis">
