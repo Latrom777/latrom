@@ -63,6 +63,8 @@
   .tile .k{ font-size:9pt; font-weight:600; margin-top:1mm; }
   .tile .d{ font-size:8.5pt; color:var(--ink-3); margin-top:.6mm; line-height:1.4; }
   table.risk td{ vertical-align:middle; }
+  .st{ display:inline-block; font-size:7.4pt; font-weight:600; padding:.4mm 1.6mm; border-radius:1mm; white-space:nowrap; }
+  .st.now{ background:#FBE3E1; color:#A8322B; } .st.fixed{ background:#E3F3E9; color:#1B7A47; } .st.off{ background:var(--tint); color:var(--ink-2); } .st.back{ background:#E6ECFF; color:#2343C4; }
   table.risk .bar{ min-width:0; }
   .kpis{ display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); }
   .kpi{ padding:4mm 4mm 0 0; }
@@ -219,10 +221,12 @@
   </div>
   <h3>Под риском: {{~171 000 ₽ — 36% бюджета}}</h3>
   <table class="risk">
-    <tr><th>Откуда потеря</th><th></th><th class="r">Сумма</th><th class="r">Доля бюджета</th></tr>
-    <!-- строка на источник потерь по приоритету из «Единых определений»; --w — доля от самой большой потери; % — от всего бюджета -->
-    <tr><td>{{Реклама в играх и приложениях}}</td><td style="width:40mm"><div class="bar bad"><i style="--w:{{100}}%"></i></div></td><td class="r num">{{96 000 ₽}}</td><td class="r num">{{20%}}</td></tr>
+    <tr><th>Откуда потеря</th><th>Статус</th><th></th><th class="r">Сумма</th><th class="r">Доля бюджета</th></tr>
+    <!-- «Под риском» — только то, что продолжается сейчас (статус now); исправленное — отдельной строкой ниже таблицы; --w — доля от самой большой потери; % — от всего бюджета -->
+    <tr><td>{{Реклама в играх и приложениях}}</td><td><span class="st {{now}}">{{сейчас активно}}</span></td><td style="width:34mm"><div class="bar bad"><i style="--w:{{100}}%"></i></div></td><td class="r num">{{96 000 ₽}}</td><td class="r num">{{20%}}</td></tr>
   </table>
+  <p class="small" style="margin-top:2mm">{{Уже потрачено до исправления: ~… ₽ — <источник>, исправлено <дата>; с тех пор расхода нет.}}</p>
+  <p class="small">Статистика — за {{01.10–30.10}}; статус — на {{дату аудита}}. Метки: <span class="st now">сейчас активно</span> <span class="st fixed">исправлено</span> <span class="st off">выключено</span> <span class="st back">стоит вернуть</span></p>
   <p class="muted" style="margin-top:3mm">{{Одна фраза про ДРР или окупаемость, если это важно: «ДРР 160%: на рекламу потратили в 1,6 раза больше, чем получили выручки».}}</p>
 </section>
 
@@ -239,7 +243,7 @@
 
   <div class="keep">
   <h3>Путь клиента по кампаниям</h3>
-  <!-- одна строка = весь путь клиента; в каждой ячейке: количество, ниже «цена этапа · % перехода с прошлого этапа» -->
+  <!-- одна строка = весь путь клиента; в каждой ячейке: количество, ниже «цена этапа · % перехода с прошлого этапа». После названия кампании, если она не работает на дату аудита: <span class="st off">выключена дд.мм</span> -->
   <table class="camps funnel-t">
     <tr><th>Кампания</th><th class="r">Показы</th><th class="r">Клики</th><th class="r">Регистрации</th><th class="r">Пришли (доходимость)</th><th class="r">Заказы</th><th class="r">Оплаты</th><th class="r">Выручка</th><th class="r">ROMI</th></tr>
     <tr><td><span class="dot {{ok|warn|bad}}"></span>{{Поиск · Вебинар · Профессия}}</td>
